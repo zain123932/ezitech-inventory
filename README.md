@@ -136,8 +136,5 @@ git push -u origin main
 
 Replace `YOUR_GITHUB_USERNAME` with your GitHub username. Do not upload your `.env` file or database password.
 
-## Notes
-
-- The displayed prices are sample USD values and can be changed in `scripts/seed.js`.
-- The products are fictional demo inventory items; no customer or personal data is used.
-- This is the first product-list milestone, not a complete stock-management system. Authentication, product editing, and stock updates are outside the current scope.
+## Author 
+Zain Tahir 
