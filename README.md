@@ -113,15 +113,11 @@ git remote add origin https://github.com/YOUR_GITHUB_USERNAME/ezitech-inventory.
 git push -u origin main
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with your GitHub username. Do not upload your `.env` file or database password.
+
 
 ## Author 
 Zain Tahir 
-config/db.js
-database/schema.sql
-public/css/style.css
-public/js/app.js
-scripts/seed.js
+
 utils/validateProduct.js
 views/partials/header.ejs
 views/partials/footer.ejs
