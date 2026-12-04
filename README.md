@@ -1,105 +1,84 @@
 # Ezitech Inventory Dashboard
 
-A starter inventory dashboard for the Ezitech Cloud POS team. It uses Node.js, Express, MySQL, EJS, and Bootstrap 5 to display a searchable product list.
+A small inventory dashboard built with Node.js, Express, MySQL, EJS and Bootstrap. It displays products and supports adding and editing products with server-side validation.
 
 ## Features
 
-- Product list loaded from MySQL
-- Product name, SKU, category, price, and quantity
-- Search by product name, SKU, or category
-- Summary cards for product count, total units, and low-stock products
-- Seed script that generates 30 realistic sample products
-- Responsive Bootstrap layout
+- Product list with search and low-stock filter
+- Add a new product
+- Edit an existing product
+- Shared server-side validation for required fields, positive price and positive whole-number quantity
+- Unique SKU validation (including database-level unique constraint)
+- Clear validation messages; invalid submissions re-render the form without losing entered values
+- Seed script creates the products table if needed and inserts 30 fictional sample products
 
 ## Requirements
 
-- Node.js 18 or newer
-- MySQL 8 or compatible MySQL server
-- npm
-- Git (optional, for GitHub upload)
+- Node.js 18+
+- MySQL 8+ (or a compatible MySQL server)
 
-## 1. Clone or open the project
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd ezitech-inventory
-```
-
-If you have not created a GitHub repository yet, create an empty repository named `ezitech-inventory`, then use the Git commands in the GitHub section below.
-
-## 2. Install dependencies
+## Install
 
 ```bash
 npm install
 ```
 
-## 3. Create the MySQL database and table
+Copy `.env.example` to `.env` and update the database credentials:
 
-The SQL schema is saved in `database/schema.sql`. It creates the `ezitech_inventory` database and the `products` table if they do not already exist.
+```env
+PORT=3000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=YOUR_MYSQL_PASSWORD
+DB_NAME=ezitech_inventory
+```
 
-From the project root, run this in Bash, Git Bash, or a macOS/Linux terminal:
+Do not commit `.env` to GitHub.
+
+## Set up the database
+
+Run the schema from the project root:
 
 ```bash
 mysql -u root -p < database/schema.sql
 ```
 
-Enter your MySQL password when prompted.
+Alternatively, open MySQL Workbench and run the contents of `database/schema.sql`.
 
-If you are using Windows PowerShell, you can run:
-
-```powershell
-Get-Content .\\database\\schema.sql | mysql -u root -p
-```
-
-You can verify the table by logging into MySQL and running:
-
-```sql
-USE ezitech_inventory;
-SHOW TABLES;
-DESCRIBE products;
-```
-
-The seed script also checks for and creates the `products` table if needed.
-
-## 4. Configure environment variables
-
-Copy `.env.example` to a new file named `.env`:
-
-```bash
-cp .env.example .env
-```
-
-On Windows PowerShell you can use:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `.env` and enter your local MySQL username and password. Do not commit `.env` to GitHub; it is excluded by `.gitignore`.
-
-## 5. Generate the sample products
-
-Run:
+## Generate sample products
 
 ```bash
 npm run seed
 ```
 
-The script at `scripts/seed.js` creates the `products` table if needed and inserts 30 sample products. It clears the existing rows in that table before inserting the sample set again, so running it again refreshes the demo data. **Use this script only with the project's development/demo database.**
+The script creates the `products` table if it does not exist, clears existing product rows, and inserts 30 fictional POS products. **Use this seed script only with your development/demo database**, because it deletes existing product rows before inserting the sample data.
 
-## 6. Start the application
+## Run locally
 
 ```bash
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000.
 
-For development with automatic server restarts:
+## Product form routes
 
-```bash
-npm run dev
-```
+- `GET /products/new` — show the add form
+- `POST /products` — validate and save a new product
+- `GET /products/:id/edit` — show the edit form
+- `POST /products/:id` — validate and update a product
+
+The shared validation function is in `utils/validateProduct.js`. Both create and update routes call this function so validation rules stay consistent. SKU uniqueness is checked against MySQL, and the database also enforces a unique constraint on `sku`.
+
+## Validation rules
+
+- Name, SKU and category are required.
+- Price must be a number greater than zero.
+- Quantity must be a whole number greater than zero.
+- SKU must be unique.
+
+If validation fails, the app displays clear messages and keeps the submitted values in the form.
 
 ## Project structure
 
@@ -138,3 +117,15 @@ Replace `YOUR_GITHUB_USERNAME` with your GitHub username. Do not upload your `.e
 
 ## Author 
 Zain Tahir 
+config/db.js
+database/schema.sql
+public/css/style.css
+public/js/app.js
+scripts/seed.js
+utils/validateProduct.js
+views/partials/header.ejs
+views/partials/footer.ejs
+views/products.ejs
+views/product-form.ejs
+server.js
+```
