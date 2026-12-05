@@ -1,4 +1,4 @@
-o# Ezitech Inventory Dashboard
+## Ezitech Inventory Dashboard
 
 A small inventory dashboard built with Node.js, Express, MySQL, EJS and Bootstrap. It displays products and supports adding and editing products with server-side validation.
 
