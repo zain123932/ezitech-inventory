@@ -86,18 +86,28 @@ If validation fails, the app displays clear messages and keeps the submitted val
 ezitech-inventory/
 ├── config/
 │   └── db.js
+├── database/
+│   └── schema.sql
 ├── public/
-│   ├── css/style.css
-│   └── js/app.js
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
 ├── scripts/
 │   └── seed.js
+├── utils/
+│   └── validateProduct.js
 ├── views/
+│   ├── partials/
+│   │   ├── header.ejs
+│   │   └── footer.ejs
+│   ├── product-form.ejs
 │   └── products.ejs
 ├── .env.example
 ├── .gitignore
 ├── package.json
-├── server.js
-└── README.md
+├── README.md
+└── server.js
 ```
 
 ## GitHub upload
